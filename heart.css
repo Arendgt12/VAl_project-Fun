@@ -1,0 +1,151 @@
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #fff0f3;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+/* The Heart Background Container */
+#heart-container {
+  position: fixed; /* Changed from absolute to fixed */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Keeps it perfectly centered */
+  z-index: -1;
+  width: 80vw; /* Responsive width */
+  max-width: 500px;
+  opacity: 0.8;
+  pointer-events: none; /* Makes sure you can click "through" the heart */
+}
+
+.heart-part {
+  fill: #ff4d6d;
+  transition: transform 0.4s ease-out;
+}
+
+/* Main UI Container */
+.container {
+  position: relative;
+  z-index: 10; /* Ensures text is always on top */
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2.5rem;
+  border-radius: 30px;
+  text-align: center;
+}
+
+h1 {
+  color: #590d22;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px; /* Prevents layout jump when button grows */
+}
+
+/* Button Styling */
+button {
+  padding: 12px 28px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#yesBtn {
+  background-color: #ff4d6d;
+  color: white;
+  z-index: 10;
+}
+
+#yesBtn:hover {
+  background-color: #ff758f;
+  transform: scale(1.05);
+}
+
+#noBtn {
+  background-color: #adb5bd;
+  color: white;
+  transition: all 0.1s ease; /* Faster transition for the "teleport" effect */
+}
+
+/* Success State Class (Optional) */
+.celebration {
+  color: #ff4d6d;
+  animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.1);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+/* Gently floating heart */
+#heart-container svg {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Shake effect for the container when they click No */
+.shake {
+  animation: shake 0.4s focus;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+  75% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Success text styling */
+.celebration {
+  font-size: 2.5rem;
+  color: #ff4d6d;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}

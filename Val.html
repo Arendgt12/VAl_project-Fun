@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine?</title>
+    <link rel="stylesheet" href="heart.css" />
+  </head>
+  <body>
+    <div id="heart-container">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path
+          id="leftHeart"
+          class="heart-part"
+          d="M16 28.5L14.5 27C9.5 22.5 2 15.5 2 9.5C2 4.5 6 0.5 11 0.5C13.5 0.5 15.5 1.5 17 3.5 L16 5 L16 28.5Z"
+        />
+        <path
+          id="rightHeart"
+          class="heart-part"
+          d="M16 28.5L17.5 27C22.5 22.5 30 15.5 30 9.5C30 4.5 26 0.5 21 0.5C18.5 0.5 16.5 1.5 15 3.5 L16 5 L16 28.5Z"
+        />
+      </svg>
+    </div>
+
+    <div class="container">
+      <h1 id="question">Will you be my Valentine?</h1>
+      <div class="buttons" id="btnGroup">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+
+    <script src="action.js"></script>
+  </body>
+</html>
